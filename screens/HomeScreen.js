@@ -12,7 +12,22 @@ export default function HomeScreen({ navigation }) {
         onPress={() => navigation.navigate('Quiz')}
       >
         <Text style={styles.buttonText}>クイズを始める</Text>
+
       </TouchableOpacity>
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => navigation.navigate('Phrases')}
+      >
+        <Text style={styles.buttonText}>フレーズ学習</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => navigation.navigate('Geo')}
+      >
+        <Text style={styles.buttonText}>地理について学ぶ</Text>
+      </TouchableOpacity>
+
     </View>
   );
 }
@@ -42,6 +57,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#3498db',
     paddingVertical: 14,
     paddingHorizontal: 24,
+    marginVertical: 8,
     borderRadius: 8,
     width: '80%',
     alignItems: 'center',
