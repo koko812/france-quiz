@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
 import questions from '../data/questions';
 
 export default function QuizScreen({ navigation }) {
@@ -22,9 +22,9 @@ export default function QuizScreen({ navigation }) {
   };
 
   return (
-    <View style={styles.container}>
+    <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.question}>
-        {currentQuestion.question}
+        🇫🇷 {currentQuestion.question}
       </Text>
       {currentQuestion.options.map((option) => (
         <TouchableOpacity
@@ -36,22 +36,44 @@ export default function QuizScreen({ navigation }) {
         </TouchableOpacity>
       ))}
       <Text style={styles.counter}>
-        {currentQuestionIndex + 1} / {questions.length}
+        Question {currentQuestionIndex + 1} / {questions.length}
       </Text>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', padding: 20 },
-  question: { fontSize: 20, marginBottom: 20, textAlign: 'center' },
+  container: {
+    padding: 24,
+    backgroundColor: '#fdf6e3',
+    minHeight: '100%',
+    justifyContent: 'center',
+  },
+  question: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    marginBottom: 20,
+    color: '#333',
+    textAlign: 'center',
+  },
   option: {
-    backgroundColor: '#eee',
+    backgroundColor: '#ffffff',
     padding: 15,
     marginVertical: 8,
-    borderRadius: 8,
+    borderRadius: 10,
+    borderColor: '#ccc',
+    borderWidth: 1,
+    elevation: 2,
   },
-  optionText: { fontSize: 16 },
-  counter: { marginTop: 20, textAlign: 'center', color: 'gray' },
+  optionText: {
+    fontSize: 18,
+    textAlign: 'center',
+  },
+  counter: {
+    marginTop: 30,
+    textAlign: 'center',
+    color: '#666',
+    fontStyle: 'italic',
+  },
 });
 
